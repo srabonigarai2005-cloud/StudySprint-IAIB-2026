@@ -1,0 +1,8 @@
+{
+  "name": "StudySprint",
+  "description": "Smart browser-based study planner with rolling progress analytics, 7-day and 30-day forward schedules, aim tracking, focus timer, and multilingual support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

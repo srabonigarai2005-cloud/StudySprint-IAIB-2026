@@ -1,0 +1,305 @@
+import { getDefaultHiddenForStream } from '../constants/subjects';
+import type {
+  Language,
+  StreamProfileId,
+  StudyAppState,
+  ThemeMode,
+} from '../types/study';
+import { addDaysYmd, getTodayYmd } from './dates';
+
+export function createEmptyState(
+  language: Language = 'en',
+  theme: ThemeMode = 'light',
+  streamProfile: StreamProfileId = 'pcmb',
+): StudyAppState {
+  return {
+    version: 3,
+    sessions: [],
+    streamProfile,
+    hiddenSubjects: getDefaultHiddenForStream(streamProfile),
+    customSubjects: [],
+    onboardingDismissed: false,
+    dailySoftCapHours: 8,
+    weeklyGoalMinutes: 0,
+    subjectAims: [],
+    topicAims: [],
+    exams: [],
+    reminders: [],
+    language,
+    theme,
+    browserNotificationsEnabled: false,
+    isSampleData: false,
+    sampleBannerDismissed: true,
+  };
+}
+
+/**
+ * Generates realistic multi-day demo data anchored to today's local calendar date
+ * for Science - PCMB:
+ * - ~40h weekly goal (2400 mins) with realistic 4.5-7 hrs/day across 5 study days
+ * - Confidence varied from 2/5 to 5/5
+ * - English unstudied for 5 days and Biology unstudied for 3 days (triggers 3+ day revision alerts)
+ * - Both "Logarithm" and "Log" topics under Mathematics to prove exact topic matching
+ * - Upcoming exams (6d urgent & 24d soon) and evening reminder (23:55)
+ */
+export function createSampleState(
+  language: Language = 'en',
+  theme: ThemeMode = 'light',
+): StudyAppState {
+  const today = getTodayYmd();
+  const now = Date.now();
+  const stream: StreamProfileId = 'pcmb';
+
+  return {
+    version: 3,
+    sessions: [
+      {
+        id: 'sample-1',
+        date: today,
+        subject: 'Mathematics',
+        topic: 'Logarithm',
+        minutes: 120,
+        confidence: 4,
+        createdAt: now - 1000 * 60 * 30,
+        updatedAt: now - 1000 * 60 * 30,
+      },
+      {
+        id: 'sample-2',
+        date: today,
+        subject: 'Computer Science',
+        topic: 'Graph Traversal',
+        minutes: 90,
+        confidence: 4,
+        createdAt: now - 1000 * 60 * 110,
+        updatedAt: now - 1000 * 60 * 110,
+      },
+      {
+        id: 'sample-3',
+        date: today,
+        subject: 'Physics',
+        topic: 'Ray Optics',
+        minutes: 90,
+        confidence: 2,
+        createdAt: now - 1000 * 60 * 210,
+        updatedAt: now - 1000 * 60 * 210,
+      },
+      {
+        id: 'sample-4',
+        date: addDaysYmd(today, -1),
+        subject: 'Mathematics',
+        topic: 'Quadratic Equations',
+        minutes: 150,
+        confidence: 4,
+        createdAt: now - 86400000,
+        updatedAt: now - 86400000,
+      },
+      {
+        id: 'sample-5',
+        date: addDaysYmd(today, -1),
+        subject: 'Bengali',
+        topic: 'Modern Poetry Analysis',
+        minutes: 120,
+        confidence: 5,
+        createdAt: now - 86400000 - 1800000,
+        updatedAt: now - 86400000 - 1800000,
+      },
+      {
+        id: 'sample-6',
+        date: addDaysYmd(today, -1),
+        subject: 'Computer Science',
+        topic: 'Recursion Trees',
+        minutes: 90,
+        confidence: 5,
+        createdAt: now - 86400000 - 3600000,
+        updatedAt: now - 86400000 - 3600000,
+      },
+      {
+        id: 'sample-7',
+        date: addDaysYmd(today, -2),
+        subject: 'Physics',
+        topic: 'Electrostatics',
+        minutes: 150,
+        confidence: 2,
+        createdAt: now - 2 * 86400000,
+        updatedAt: now - 2 * 86400000,
+      },
+      {
+        id: 'sample-8',
+        date: addDaysYmd(today, -2),
+        subject: 'Mathematics',
+        topic: 'Log',
+        minutes: 120,
+        confidence: 4,
+        createdAt: now - 2 * 86400000 - 1800000,
+        updatedAt: now - 2 * 86400000 - 1800000,
+      },
+      {
+        id: 'sample-9',
+        date: addDaysYmd(today, -2),
+        subject: 'Chemistry',
+        topic: 'Chemical Bonding',
+        minutes: 90,
+        confidence: 3,
+        createdAt: now - 2 * 86400000 - 3600000,
+        updatedAt: now - 2 * 86400000 - 3600000,
+      },
+      {
+        id: 'sample-10',
+        date: addDaysYmd(today, -3),
+        subject: 'Biology',
+        topic: 'Cell Division',
+        minutes: 180,
+        confidence: 3,
+        createdAt: now - 3 * 86400000,
+        updatedAt: now - 3 * 86400000,
+      },
+      {
+        id: 'sample-11',
+        date: addDaysYmd(today, -3),
+        subject: 'Bengali',
+        topic: 'Bangla Grammar',
+        minutes: 90,
+        confidence: 5,
+        createdAt: now - 3 * 86400000 - 1800000,
+        updatedAt: now - 3 * 86400000 - 1800000,
+      },
+      {
+        id: 'sample-12',
+        date: addDaysYmd(today, -5),
+        subject: 'Chemistry',
+        topic: 'Thermodynamics',
+        minutes: 180,
+        confidence: 3,
+        createdAt: now - 5 * 86400000,
+        updatedAt: now - 5 * 86400000,
+      },
+      {
+        id: 'sample-13',
+        date: addDaysYmd(today, -5),
+        subject: 'Computer Science',
+        topic: 'Binary Search',
+        minutes: 120,
+        confidence: 4,
+        createdAt: now - 5 * 86400000 - 1800000,
+        updatedAt: now - 5 * 86400000 - 1800000,
+      },
+      {
+        id: 'sample-14',
+        date: addDaysYmd(today, -5),
+        subject: 'English',
+        topic: 'Essay Structure',
+        minutes: 120,
+        confidence: 4,
+        createdAt: now - 5 * 86400000 - 3600000,
+        updatedAt: now - 5 * 86400000 - 3600000,
+      },
+    ],
+    streamProfile: stream,
+    hiddenSubjects: getDefaultHiddenForStream(stream),
+    customSubjects: [],
+    onboardingDismissed: true,
+    dailySoftCapHours: 8,
+    weeklyGoalMinutes: 40 * 60,
+    subjectAims: [
+      {
+        id: 'saim-1',
+        subject: 'Mathematics',
+        targetMinutes: 420,
+        createdAt: now - 6 * 86400000,
+      },
+      {
+        id: 'saim-2',
+        subject: 'Physics',
+        targetMinutes: 360,
+        createdAt: now - 5 * 86400000,
+      },
+      {
+        id: 'saim-3',
+        subject: 'Chemistry',
+        targetMinutes: 300,
+        createdAt: now - 4 * 86400000,
+      },
+      {
+        id: 'saim-4',
+        subject: 'Biology',
+        targetMinutes: 300,
+        createdAt: now - 3 * 86400000,
+      },
+      {
+        id: 'saim-5',
+        subject: 'English',
+        targetMinutes: 240,
+        createdAt: now - 2 * 86400000,
+      },
+      {
+        id: 'saim-6',
+        subject: 'Bengali',
+        targetMinutes: 240,
+        createdAt: now - 2 * 86400000,
+      },
+      {
+        id: 'saim-7',
+        subject: 'Computer Science',
+        targetMinutes: 240,
+        createdAt: now - 86400000,
+      },
+    ],
+    topicAims: [
+      {
+        id: 'taim-1',
+        subject: 'Mathematics',
+        topic: 'Logarithm',
+        targetMinutes: 180,
+        preferredUnit: 'minutes',
+        createdAt: now - 5 * 86400000,
+      },
+      {
+        id: 'taim-2',
+        subject: 'Physics',
+        topic: 'Ray Optics',
+        targetMinutes: 180,
+        preferredUnit: 'minutes',
+        createdAt: now - 4 * 86400000,
+      },
+      {
+        id: 'taim-3',
+        subject: 'Computer Science',
+        topic: 'Recursion Trees',
+        targetMinutes: 120,
+        preferredUnit: 'minutes',
+        createdAt: now - 3 * 86400000,
+      },
+    ],
+    exams: [
+      { id: 'exam-1', name: 'Physics Unit Test', date: addDaysYmd(today, 6), createdAt: now },
+      { id: 'exam-2', name: 'Mathematics Mid-Term', date: addDaysYmd(today, 24), createdAt: now },
+    ],
+    reminders: [
+      {
+        id: 'rem-1',
+        subject: 'Biology',
+        note: 'Evening cell cycle & concept revision',
+        date: today,
+        time: '23:55',
+        done: false,
+        dismissed: false,
+        createdAt: now,
+      },
+      {
+        id: 'rem-2',
+        subject: 'Physics',
+        note: 'Ray Optics numericals practice',
+        date: addDaysYmd(today, 1),
+        time: '18:00',
+        done: false,
+        dismissed: false,
+        createdAt: now,
+      },
+    ],
+    language,
+    theme,
+    browserNotificationsEnabled: false,
+    isSampleData: true,
+    sampleBannerDismissed: false,
+  };
+}
