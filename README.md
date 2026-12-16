@@ -25,7 +25,7 @@
 - **Create & Edit Weekly Goal on Home & Aim:** Synchronized across Home KPIs and the Aim tab (`weeklyGoalMinutes`). First-time users start cleanly blank with a Quick Start card (`+ Log First Session` and `Load Realistic Demo Data`).
 - **Dashboard Date/Window Switcher:** `Today`, `Yesterday`, `Pick Date` (with `< Prev` / `Next >` day navigation), `Last 7 Days`, and `Last 30 Days`.
 - **Charts (Chart.js v4 — Mobile-Clean, Zero Blocking Floating Tooltips):**
-  - **Aim vs. Actual:** Clean grouped rounded bars (`Bars` and `Progress Rings` modes) with a per-subject Breakdown Table (`Subject | Aim | Actual | Diff | Avg Conf`) and tap-to-inspect details below the chart, zero double-counting between dated and general aims, and automatic Actual-hours fallback when no subject Aims are set.
+  - **Aim vs. Actual:** Clean grouped rounded bars (`Bars` and `Progress Rings` modes) with a responsive Breakdown view (`Subject | Aim vs. Actual | Remaining | Confidence`), inline progress bars, tap-to-inspect details below the chart, zero double-counting between dated and general aims, and automatic Actual-hours fallback when no subject Aims are set.
   - **Subject-Wise Study Time Chart:** Horizontal bar breakdown showing hours, `%` share of total window time, session count, and average confidence per subject.
   - **Daily Study Activity** (7-day / 30-day rolling series) and **Average Confidence by Subject** (weakest subject highlighted in orange).
 
@@ -95,3 +95,10 @@ npm run lint
 # Build production bundle
 npm run build
 ```
+
+## Deploy to Vercel via GitHub
+
+1. Push this repository to GitHub (`git add . && git commit -m "Update StudySprint" && git push`).
+2. Import the repository in [Vercel](https://vercel.com/new) — `vercel.json` is preconfigured for Vite (`npm run build` -> `dist/`).
+3. Click **Deploy** (zero environment variables or backend setup required).
+

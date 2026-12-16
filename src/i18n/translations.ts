@@ -201,7 +201,12 @@ export interface TranslationDictionary {
       colAim: string;
       colActual: string;
       colDiff: string;
+      colProgress: string;
+      colRemaining: string;
       colConf: string;
+      targetMetShort: string;
+      hoursLeftShort: (hrs: string) => string;
+      hoursAheadShort: (hrs: string) => string;
     };
     examCountdown: {
       title: string;
@@ -880,7 +885,12 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         colAim: 'Aim',
         colActual: 'Actual',
         colDiff: 'Diff',
-        colConf: 'Avg Conf',
+        colProgress: 'Aim vs. Actual',
+        colRemaining: 'Remaining',
+        colConf: 'Confidence',
+        targetMetShort: 'Met',
+        hoursLeftShort: (hrs) => `${hrs}h left`,
+        hoursAheadShort: (hrs) => `+${hrs}h ahead`,
       },
       examCountdown: {
         title: 'Exam Countdown',
@@ -934,20 +944,20 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         actionEditGoalBtn: 'Edit Goal',
         overdueAlertMsg: (subject, days, lastDate, conf) =>
           days === null || !lastDate
-            ? `You haven't studied ${subject} yet — log your first session!`
+            ? `${subject} has 0 sessions logged yet — start your first session.`
             : days === 2
-              ? `You haven't studied ${subject} for 2 days. Time to catch up and revise! (Last: ${lastDate}${conf ? `, avg ${conf}/5` : ''})`
-              : `You haven't studied ${subject} for ${days} days. Time to revise it! (Last: ${lastDate}${conf ? `, avg ${conf}/5` : ''})`,
+              ? `Revise ${subject} soon — 2d gap since ${lastDate}${conf ? ` (${conf}/5 conf)` : ''}.`
+              : `Revise ${subject} first — ${days}d gap since ${lastDate}${conf ? ` (${conf}/5 conf)` : ''}.`,
         dateUnstudiedAlertMsg: (subject, dateLabel) =>
-          `You didn't study ${subject} on ${dateLabel} — plan extra study time for it on the next day.`,
+          `No study logged for ${subject} on ${dateLabel} — schedule extra time next.`,
         recencyTitle: 'Subject Recency Tracker',
         recencyToday: 'Today',
         recencyYesterday: '1d ago',
         recencyDaysAgo: (days) => `${days}d ago`,
-        recencyDue: '2d ago — Plan soon',
-        recencyUrgent: '3d+ ago — Revise now!',
-        recencyNever: '0h · Log first session!',
-        neverShort: '0h · Not logged',
+        recencyDue: '2d gap · Plan soon',
+        recencyUrgent: '3+d gap · Revise first',
+        recencyNever: '0h · Log first',
+        neverShort: '0h',
         noActiveAlerts: 'Everything looks balanced — log a session or set an aim to unlock live coaching.',
       },
     },
@@ -1607,7 +1617,12 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         colAim: 'Aim',
         colActual: 'বাস্তব',
         colDiff: 'পার্থক্য',
-        colConf: 'গড় আত্ম.',
+        colProgress: 'Aim বনাম বাস্তব',
+        colRemaining: 'বাকি',
+        colConf: 'আত্মবিশ্বাস',
+        targetMetShort: 'পূর্ণ',
+        hoursLeftShort: (hrs) => `${hrs}ঘ বাকি`,
+        hoursAheadShort: (hrs) => `+${hrs}ঘ এগিয়ে`,
       },
       examCountdown: {
         title: 'পরীক্ষার কাউন্টডাউন',
@@ -1661,20 +1676,20 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         actionEditGoalBtn: 'লক্ষ্য বদলান',
         overdueAlertMsg: (subject, days, lastDate, conf) =>
           days === null || !lastDate
-            ? `${subject} এখনও পড়া হয়নি — আপনার প্রথম সেশন লগ করুন!`
+            ? `${subject}-এ এখনো কোনো সেশন লগ হয়নি — প্রথম সেশন শুরু করুন।`
             : days === 2
-              ? `${subject} ২ দিন ধরে পড়া হয়নি। এখনই রিভিশন করুন! (শেষ: ${lastDate}${conf ? `, গড় আত্মবিশ্বাস ${conf}/৫` : ''})`
-              : `${subject} ${days} দিন ধরে পড়া হয়নি। এখনই রিভিশন করার সময়! (শেষ: ${lastDate}${conf ? `, গড় আত্মবিশ্বাস ${conf}/৫` : ''})`,
+              ? `${subject} শীঘ্রই রিভিশন করুন — ২ দিনের বিরতি (${lastDate}${conf ? `, ${conf}/৫` : ''})।`
+              : `${subject} আগে রিভিশন করুন — ${days} দিনের বিরতি (${lastDate}${conf ? `, ${conf}/৫` : ''})।`,
         dateUnstudiedAlertMsg: (subject, dateLabel) =>
-          `আপনি ${dateLabel} তারিখে ${subject} পড়েননি — পরের দিন এর জন্য অতিরিক্ত পড়ার সময় রাখুন।`,
+          `${dateLabel}-এ ${subject} পড়া হয়নি — পরের দিন অতিরিক্ত সময় দিন।`,
         recencyTitle: 'বিষয়ভিত্তিক সর্বশেষ পড়া (Recency)',
         recencyToday: 'আজ',
         recencyYesterday: '১ দিন আগে',
         recencyDaysAgo: (days) => `${days} দিন আগে`,
-        recencyDue: '২ দিন আগে — পরিকল্পনা করুন',
-        recencyUrgent: '৩+ দিন আগে — এখনই রিভিশন!',
-        recencyNever: '০ ঘণ্টা · প্রথম সেশন লগ করুন!',
-        neverShort: '০ ঘণ্টা · লগ নেই',
+        recencyDue: '২ দিন গ্যাপ · পরিকল্পনা',
+        recencyUrgent: '৩+ দিন গ্যাপ · আগে রিভিশন',
+        recencyNever: '০ঘ · প্রথম লগ',
+        neverShort: '০ঘ',
         noActiveAlerts: 'সবকিছু সুন্দর ভারসাম্যে আছে — লাইভ পরামর্শ পেতে সেশন বা Aim যোগ করুন।',
       },
     },
@@ -2334,7 +2349,12 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         colAim: 'Aim',
         colActual: 'वास्तविक',
         colDiff: 'अंतर',
-        colConf: 'औसत वि.',
+        colProgress: 'लक्ष्य बनाम वास्तविक',
+        colRemaining: 'शेष',
+        colConf: 'आत्मविश्वास',
+        targetMetShort: 'पूर्ण',
+        hoursLeftShort: (hrs) => `${hrs}घं शेष`,
+        hoursAheadShort: (hrs) => `+${hrs}घं आगे`,
       },
       examCountdown: {
         title: 'परीक्षा काउंटडाउन',
@@ -2388,20 +2408,20 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         actionEditGoalBtn: 'लक्ष्य बदलें',
         overdueAlertMsg: (subject, days, lastDate, conf) =>
           days === null || !lastDate
-            ? `आपने ${subject} को अभी तक नहीं पढ़ा है — अपना पहला सत्र लॉग करें!`
+            ? `${subject} में अभी 0 सत्र लॉग हैं — पहला सत्र शुरू करें।`
             : days === 2
-              ? `आपने ${subject} को 2 दिनों से नहीं पढ़ा है। रिवीज़न करने का समय है! (अंतिम: ${lastDate}${conf ? `, औसत विश्वास ${conf}/5` : ''})`
-              : `आपने ${subject} को ${days} दिनों से नहीं पढ़ा है। अब इसे दोहराने का समय है! (अंतिम: ${lastDate}${conf ? `, औसत विश्वास ${conf}/5` : ''})`,
+              ? `${subject} का रिवीज़न करें — 2 दिन का अंतराल (${lastDate}${conf ? `, ${conf}/5` : ''})।`
+              : `${subject} पहले दोहराएं — ${days} दिन का अंतराल (${lastDate}${conf ? `, ${conf}/5` : ''})।`,
         dateUnstudiedAlertMsg: (subject, dateLabel) =>
-          `आपने ${dateLabel} को ${subject} नहीं पढ़ा — अगले दिन इसके लिए अतिरिक्त अध्ययन समय निर्धारित करें।`,
+          `${dateLabel} को ${subject} नहीं पढ़ा गया — अगले दिन अतिरिक्त समय दें।`,
         recencyTitle: 'विषय ताज़गी ट्रैकर',
         recencyToday: 'आज',
         recencyYesterday: '1 दिन पहले',
         recencyDaysAgo: (days) => `${days} दिन पहले`,
-        recencyDue: '2 दिन पहले — योजना बनाएं',
-        recencyUrgent: '3+ दिन पहले — अभी दोहराएं!',
-        recencyNever: '0 घंटे · पहला सत्र लॉग करें!',
-        neverShort: '0 घंटे · लॉग नहीं',
+        recencyDue: '2 दिन अंतराल · योजना',
+        recencyUrgent: '3+ दिन अंतराल · पहले दोहराएं',
+        recencyNever: '0घं · पहला सत्र',
+        neverShort: '0घं',
         noActiveAlerts: 'सब संतुलित है — लाइव कोचिंग के लिए सत्र लॉग करें या लक्ष्य तय करें।',
       },
     },
