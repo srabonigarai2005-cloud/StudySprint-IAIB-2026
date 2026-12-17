@@ -2,10 +2,29 @@
 
 ## Live Demo
 - **Live App:** [https://study-sprint-iaib-2026.vercel.app/](https://study-sprint-iaib-2026.vercel.app/) *(Zero login, saved locally in browser `localStorage`)*
+## Live Demo
+- **Live App:** [https://study-sprint-iaib-2026.vercel.app/](https://study-sprint-iaib-2026.vercel.app/) *(Zero login, 100% browser-based `localStorage` persistence)*
 
+## App Screenshots
 
+### 1. Home Dashboard, Exam Countdown & Smart Alerts
+![Home Dashboard & Smart Alerts](ss-01-dashboard.jpg)
+*7-day rolling progress (`71% · 28.5h / 40.0h`), live second-by-second Exam Countdowns, priority `5d/3d/2d` revision alerts, weakest-subject flagging, and Subject Recency Tracker.*
 
+| 2. Aim vs. Actual & Analytics Charts | 3. Subject & Topic Aims Manager |
+| :---: | :---: |
+| ![Aim vs. Actual & Analytics Charts](ss-02-analytics.jpg) | ![Subject & Topic Aims Manager](ss-03-aims.jpg) |
+| **Side-by-side Aim vs. Actual bars, breakdown table, daily activity, subject share, and weakest confidence highlight (`Physics 2.0/5`).** | **40h weekly study goal, stream/subject toggle pills, unified Add Aim form with optional topics, and live aim progress bars.** |
 
+| 4. Log Study Hours & Session History | 5. Search & Multi-Filter Analytics |
+| :---: | :---: |
+| ![Log Study Hours & Session History](ss-04-log.jpg) | ![Search & Multi-Filter Analytics](ss-05-search.jpg) |
+| **Deliberate Hours + Minutes entry, 1–5 confidence rating, and newest-first date-grouped history with Edit/Delete.** | **Multi-criteria filtering by timeframe, keyword, subject, confidence, and custom dates (`14 records · 28.5 hrs · 3.7/5`).** |
+
+| 6. Focus Timer & Rule-Based Coach | 7. Ask Coach, Reminders & Backups |
+| :---: | :---: |
+| ![Focus Timer & Rule-Based Coach](ss-06-timer-coach.jpg) | ![Ask Coach, Reminders & Backups](ss-07-reminders-settings.jpg) |
+| **Timestamp-accurate Focus Timer, rule-based coaching insights, Subject Time Share, and Confidence Trend Analysis.** | **English/Bengali Q&A Study Coach, persistent reminders (`Log Now / Done`), stream manager, and JSON/CSV backup with Undo Reset.** |
 
 ## Mandatory Features (F1–F6) & Smart Capabilities
 
