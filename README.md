@@ -1,8 +1,6 @@
 # StudySprint — Smart Study Planner (IAIB 2026)
 
 ## Live Demo
-- **Live App:** [https://study-sprint-iaib-2026.vercel.app/](https://study-sprint-iaib-2026.vercel.app/) *(Zero login, saved locally in browser `localStorage`)*
-## Live Demo
 - **Live App:** [https://study-sprint-iaib-2026.vercel.app/](https://study-sprint-iaib-2026.vercel.app/) *(Zero login, 100% browser-based `localStorage` persistence)*
 
 ## App Screenshots
