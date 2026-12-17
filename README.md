@@ -1,5 +1,25 @@
 # StudySprint — Smart Study Planner (IAIB 2026)
 
+## Live Demo
+- **Live App:** [https://study-sprint-iaib-2026.vercel.app/](https://study-sprint-iaib-2026.vercel.app/) *(Zero login, saved locally in browser `localStorage`)*
+
+## App Screenshots
+
+| Home Overview & Smart Alerts | Aim vs. Actual Breakdown |
+| :---: | :---: |
+| ![Home Overview & Smart Alerts](home-alerts.jpg) | ![Aim vs. Actual Breakdown](aim-vs-actual.jpg) |
+| **Weekly progress, live exam countdowns, gap alerts, and subject recency.** | **Aim vs. Actual comparison and subject-level breakdown.** |
+
+| Study Time & Confidence Charts | Aims & Active Subject Manager |
+| :---: | :---: |
+| ![Study Time & Confidence Charts](study-charts.jpg) | ![Aims & Active Subject Manager](aims-stream.jpg) |
+| **Daily activity, subject share, and weakest-subject confidence highlight.** | **Weekly goal, stream/subject toggles, and unified Add Aim form.** |
+
+| Log Study Hours & Session History | Coach, Exam Countdown & Reminders |
+| :---: | :---: |
+| ![Log Study Hours & Session History](log-hours.jpg) | ![Coach, Exam Countdown & Reminders](coach-reminders.jpg) |
+| **Hours & minutes logging, 1–5 confidence rating, and saved session list.** | **Study Coach Q&A, exam countdowns, reminders, and local backup/export.** |
+
 **StudySprint** is a clean, responsive, browser-only Smart Study Planner built for students to track actual study hours, manage forward schedules, monitor subject/topic aims, and receive honest, deterministic study coaching — with **zero login, zero backend servers, zero external API calls, and 100% browser `localStorage` persistence**.
 
 ---
